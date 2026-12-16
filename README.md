@@ -46,8 +46,10 @@ Make sure to place the dataset in the appropriate directory (e.g., `datasets/har
 Create and activate a virtual environment:
 
 ```bash
-uv venv .venv
+uv python install 3.12
+uv venv --python 3.12 .venv
 source .venv/bin/activate
+uv pip install -r requirements.txt
 ```
 
 ```bash
