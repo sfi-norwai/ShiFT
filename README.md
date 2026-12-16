@@ -43,6 +43,19 @@ Make sure to place the dataset in the appropriate directory (e.g., `datasets/har
 
 ## Usage
 
+Create and activate a virtual environment:
+
+```bash
+uv venv .venv
+source .venv/bin/activate
+```
+
+```bash
+Install all required dependencies from requirements.txt:
+
+uv pip install -r requirements.txt
+```
+
 ### Unsupervised pretraining of ShiFT
 
 To pretrain the ShiFT model for classification, use the following command:
