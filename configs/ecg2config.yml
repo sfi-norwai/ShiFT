@@ -93,7 +93,7 @@ ALGORITHM_ARGS:
   weight_decay: [1e-4]
 #   output_activation: [softmax]
 #   metrics: [[F1Score,Accuracy,Precision,Recall]]  # Which metrics to log
-  lr: [3e-4]
+  lr: [1e-3]
   lr_scheduler: [ExponentialTFDecay]
   number_subject: [10]
   number_sample: [1]

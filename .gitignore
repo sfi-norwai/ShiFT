@@ -29,3 +29,6 @@ results/
 *.log
 *.tmp
 
+# Datasets
+datasets/
+

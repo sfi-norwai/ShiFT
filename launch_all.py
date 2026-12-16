@@ -2,7 +2,7 @@ import subprocess
 import time
 
 datasets = ['wisdm2','harth','pamap2', 'ecg2','skoda','sleepm']
-baselines = ['Rand_Init','Shift_CL','SimCLR','TS2Vec','InfoTS']
+baselines = ['Rand_Init','ShiFT','SimCLR','TS2Vec','InfoTS']
 seeds = [1,2,3,4,5]
 
 # Loop through baselines and datasets
@@ -15,7 +15,7 @@ for baseline in baselines:
             config_file = f"configs/{dataset}config.yml"
             cmd = [
                 "python",
-                "pretrain_hyper.py",
+                "pretrain.py",
                 baseline,
                 dataset,
                 "-p", config_file,

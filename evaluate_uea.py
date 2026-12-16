@@ -49,7 +49,7 @@ datasets = [
     "UWaveGestureLibrary"
 ]
 
-baselines = ['Rand_Init','SimCLR','TS2Vec','SimMTM','InfoTS', 'ShiFT']
+baselines = ['Rand_Init','ShiFT','SimCLR','TS2Vec','SimMTM','InfoTS']
 SUB_TASK = 'linear_probing'
 # SUB_TASK = 'finetuning'
 eval_dir = f'uea_evaluate_csv/{SUB_TASK}'

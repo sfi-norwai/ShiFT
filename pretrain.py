@@ -81,13 +81,6 @@ if __name__ == "__main__":
             if pargs.iterations is not None:
                  args['iterations'] = pargs.iterations
             args['save_model'] = True
-            args['lr'] = 1e-3 
-
-            #args['batch_size'] = 32
-            #args['lr'] = 1e-3 * (args['batch_size'] / 128)
-            #args['iterations'] = 1500 * (128 / args['batch_size'])
-
-           # args['feature_dim'] = 3
 
             device = torch.device(f"cuda:{pargs.gpu}" if torch.cuda.is_available() else "cpu")
             os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"

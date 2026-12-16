@@ -37,8 +37,8 @@ def scaling(x, sigma=1.1): # apply same distortion to the signals from each sens
         ai.append(np.multiply(xi, factor[:, :])[:, :, np.newaxis])
     return np.concatenate((ai), axis=2)
 
-class Shift_CL:
-    '''The Shift_CL model'''
+class ShiFT:
+    '''The ShiFT model'''
     
     def __init__(
         self,
@@ -47,7 +47,7 @@ class Shift_CL:
         device='cuda',
     ):
         '''
-          Initialize a Shift_CL model.
+          Initialize a ShiFT model.
 
         '''
         
@@ -58,8 +58,6 @@ class Shift_CL:
         self.device = device
 
         self.net = InceptionTime(n_in_channels=args['feature_dim'], out_channels=args['out_features']).to(self.device)
-        #self.net = ResNet1D(n_in_channels=args['feature_dim'], out_channels=args['out_features']).to(self.device)
-        #self.net = FCN(n_in_channels=args['feature_dim'], out_channels=args['out_features']).to(self.device)
 
         self.n_iters = 0
         self.projection_head = nn.Sequential(
@@ -78,7 +76,7 @@ class Shift_CL:
        
     
     def fit(self, train_dataset, ds_name, verbose=False):
-        ''' Training the Shift_CL model.
+        ''' Training the ShiFT model.
         
         Args:
             train_data (numpy.ndarray): The training data. It should have a shape of (n_instance, n_timestamps, n_features). All missing data should be set to NaN.
@@ -99,8 +97,8 @@ class Shift_CL:
         
         # Wandb setup
         if self.config.WANDB:    
-            proj_name = 'Shift_CL' + ds_name + str(self.config.SEED)
-            run_name = 'Shift_CL'
+            proj_name = 'ShiFT' + ds_name + str(self.config.SEED)
+            run_name = 'ShiFT'
 
             wandb_logger = WandbLogger(project=proj_name)
             
@@ -129,12 +127,10 @@ class Shift_CL:
         self.args['lr'] = float(self.args['lr'])
         self.args['weight_decay'] = float(self.args['weight_decay'])
         
-        #optimizer = torch.optim.AdamW(self.net.parameters(), lr=self.args['lr'], betas=(0.9, 0.99), weight_decay=self.args['weight_decay'])
         optimizer = torch.optim.AdamW(list(self.net.parameters()) + list(self.projection_head.parameters()), lr=self.args['lr'], betas=(0.9, 0.99), weight_decay=self.args['weight_decay'])
         
         criterion = NT_Xent(self.args['batch_size'], self.args['temperature'])
         
-        # n_iters = self.args['epochs']*len(train_loader)
         n_iters = self.args['iterations']
         pbar = tqdm(total=n_iters, desc="Training")
         epoch = 0
@@ -143,7 +139,6 @@ class Shift_CL:
 
         scheduler = cosine_warmup_scheduler(optimizer, num_warmup_steps, num_training_steps)
 
-        # n = self.args['n_split']
         n = 2
         p = self.args['p_overlap']
 
@@ -169,7 +164,6 @@ class Shift_CL:
                 batch, window, feat = x.shape
 
                 # theoretical subwindow length
-                # p = np.random.uniform(0, 1)
                 L = window / (1 + (n - 1) * (1 - p))
 
                 # force L to be even
@@ -188,12 +182,6 @@ class Shift_CL:
 
                 batch, seq, window, feat = subwindows.shape
 
-                #x_1 = scaling(jitter(subwindows[:,0], 0.5))
-                #x_2 = scaling(jitter(subwindows[:,1], 0.5))
-
-                #x_1 = torch.from_numpy(x_1).float()
-                #x_2 = torch.from_numpy(x_2).float()
-
                 x_1 = subwindows[:,0]
                 x_2 = subwindows[:,1]
 
@@ -202,9 +190,6 @@ class Shift_CL:
 
                 z_1 = self.projection_head(h_1)
                 z_2 = self.projection_head(h_2)
-
-                # z_1 = F.normalize(z_1, dim=-1)
-                # z_2 = F.normalize(z_2, dim=-1)
                 
                 loss = criterion(z_1, z_2)
 
