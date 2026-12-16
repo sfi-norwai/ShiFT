@@ -48,7 +48,7 @@ Make sure to place the dataset in the appropriate directory (e.g., `datasets/har
 To pretrain the ShiFT model for classification, use the following command:
 
 ```bash
-python pretrain.py <method> <dataset> -p <configs/<dataset>config.yml> -s < > --evaluate < >
+uv run python pretrain.py <method> <dataset> -p <configs/<dataset>config.yml> -s < > --evaluate < >
 
 ```
 - `method` specifies the self-supervised method to train.
@@ -60,7 +60,7 @@ python pretrain.py <method> <dataset> -p <configs/<dataset>config.yml> -s < > --
 ### Example
 For example, to pretrain ShiFT on the harth dataset with a seed of 1 and evaluate on supervised classification, run:
 ```bash
-python pretrain.py ShiFT harth -p configs/harthconfig.yml -s 1 --evaluate supervised
+uv run python pretrain.py ShiFT harth -p configs/harthconfig.yml -s 1 --evaluate supervised
 ```
 Check the scripts/ directory for complete list of training scripts for all tasks in the paper as well as the different seeds used for reproducibility.
 
@@ -68,7 +68,7 @@ Check the scripts/ directory for complete list of training scripts for all tasks
 To compare ShiFT against competitive method, you can use similar commands to pretrain the baselines. For example, to pretrain the SimMTM baseline on Skoda:
 
 ```bash
-python pretrain.py SimMTM Skoda -p configs/Skodaconfig.yml -s 1 --evaluate supervised
+uv run python pretrain.py SimMTM Skoda -p configs/Skodaconfig.yml -s 1 --evaluate supervised
 ```
 
 ## Views Visualizations
